@@ -1,89 +1,450 @@
 <!doctype html>
 <html lang="en-AU">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Swell Surf School demo, coming soon | CodeHaven</title>
-  <meta name="description" content="A CodeHaven demo surf school website. Coming soon.">
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#FFFFFF">
-
-  <link rel="icon" href="../../favicon.ico" sizes="32x32">
-  <link rel="icon" href="../../assets/brand/codehaven-icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-
-  <link rel="preload" href="../../fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../css/styles.css">
-  <script>document.documentElement.classList.add('js');</script>
-  <script src="../../js/main.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swell Surf School | Demo surf school website by CodeHaven</title>
+<meta name="description" content="A demo surf school website by CodeHaven: lessons and prices, school holiday surf camps, a daily surf report, coaches and a four-step online booking. Swell Surf School is a made-up business.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B3442">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{var m=localStorage.getItem('swell-motion');var r=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.dataset.swellMotion=m?m:(r?'off':'on')}catch(e){}</script>
+<script src="surf.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="logo" href="../../index.html"><img src="../../assets/brand/codehaven-logo.svg" alt="CodeHaven" width="154" height="29"></a>
-      <nav class="site-nav" id="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="../../index.html#work">Our work</a></li>
-          <li><a href="../../index.html#pricing">Pricing</a></li>
-          <li><a href="../../index.html#process">How it works</a></li>
-          <li><a href="../../index.html#faq">FAQ</a></li>
-          <li><a href="../../contact.html">Contact</a></li>
-        </ul>
-      </nav>
-      <a class="btn btn-teal header-cta" href="../../contact.html">Get a free mockup</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
-        <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
+<body style="margin:0">
+<a class="skip" href="#main" data-skip>Skip to content</a>
+<div class="sw" id="app">
+<script>document.getElementById('app').classList.add(document.documentElement.dataset.swellMotion==='off'?'m-off':'m-on')</script>
+<header class="top">
+  <div class="wrap top-in">
+    <button type="button" class="logo" aria-label="Swell Surf School, home" data-go="home"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#FFD23F"/><path d="M6 23c3.5 0 3.5-4 7-4s3.5 4 7 4 3.5-4 7-4 3.5 4 7 4v9a14 14 0 0 1-28 0z" fill="#0B3442"/></svg><span style="display:flex;flex-direction:column"><span class="logo-w">swell</span><span class="logo-s">surf school</span></span></button>
+    <nav class="nav-d" aria-label="Main">
+      <button type="button" class="nl" data-go="lessons" data-nav="lessons">Lessons</button><button type="button" class="nl" data-go="report" data-nav="report">Surf report</button><button type="button" class="nl" data-go="coaches" data-nav="coaches">Coaches</button>
+      <button type="button" class="nl" data-scroll="faq">FAQ</button>
+    </nav>
+    <div class="top-r">
+      <button type="button" class="mt" aria-label="Motion" aria-pressed="true" data-motion><span class="mt-sw" aria-hidden="true"></span><span class="mt-txt">Motion on</span></button>
+      <button type="button" class="btn btn-p top-book" data-book="">Book a lesson</button>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu" data-menu><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-  </header>
+  </div>
+  <div data-menu-panel hidden>
+    <nav class="mnav" id="mnav" aria-label="Menu">
+      <button type="button" class="nl" data-go="lessons" data-nav="lessons">Lessons</button><button type="button" class="nl" data-go="report" data-nav="report">Surf report</button><button type="button" class="nl" data-go="coaches" data-nav="coaches">Coaches</button>
+      <button type="button" class="nl" data-scroll="faq">FAQ</button>
+      <button type="button" class="btn btn-p" style="margin-top:8px" data-book="">Book a lesson</button>
+    </nav>
+  </div>
+  <div class="prog" aria-hidden="true"></div>
+</header>
 
-  <main id="main">
-    <section class="soon" aria-labelledby="soon-title">
-      <div class="wrap soon-inner">
-        <span class="badge">Demo site, coming soon</span>
-        <h1 id="soon-title">The Swell Surf School demo is on its way</h1>
-        <p class="soon-lead">We're building a surf school site with moving type and waves that react as you scroll, built to stay fast on a phone. It isn't ready yet, so check back soon.</p>
-        <ul class="check-list" aria-label="What the demo will show">
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Scroll animation</li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Moving headlines</li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Motion off for people who prefer less</li>
-        </ul>
-        <div class="btn-row">
-          <a class="btn btn-teal" href="../../contact.html">Get a free mockup</a>
-          <a class="btn btn-line" href="../../index.html#work">Back to our work</a>
+<div data-view="home">
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <h1 class="hd hero-h"><span class="sr-only">Catch your first wave</span><span aria-hidden="true"><span class="ww"><span class="wl" style="--i:0">C</span><span class="wl" style="--i:1">a</span><span class="wl" style="--i:2">t</span><span class="wl" style="--i:3">c</span><span class="wl" style="--i:4">h</span></span> <span class="ww"><span class="wl" style="--i:6">y</span><span class="wl" style="--i:7">o</span><span class="wl" style="--i:8">u</span><span class="wl" style="--i:9">r</span></span> <span class="ww"><span class="wl" style="--i:11">f</span><span class="wl" style="--i:12">i</span><span class="wl" style="--i:13">r</span><span class="wl" style="--i:14">s</span><span class="wl" style="--i:15">t</span></span> <span class="ww"><span class="wl" style="--i:17">w</span><span class="wl" style="--i:18">a</span><span class="wl" style="--i:19">v</span><span class="wl" style="--i:20">e</span></span></span></h1>
+      <p class="hero-sub">Small-group surf lessons on Sydney's Northern Beaches. Soft boards, wetsuits and patient coaches included, seven mornings a week.</p>
+      <div class="hero-cta"><button type="button" class="btn btn-p" data-book="">Book a lesson</button><button type="button" class="btn btn-s" data-go="lessons">See lessons and prices</button></div>
+    </div>
+    <div class="sea" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="layer l1"><svg viewBox="0 0 2880 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q180 34 360 60 T720 60 T1080 60 T1440 60 T1800 60 T2160 60 T2520 60 T2880 60 L2880 300 L0 300 Z" fill="#C7ECF0"/></svg></div>
+      <div class="layer l2"><svg viewBox="0 0 2880 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 Q120 28 240 50 T480 50 T720 50 T960 50 T1200 50 T1440 50 T1680 50 T1920 50 T2160 50 T2400 50 T2640 50 T2880 50 L2880 300 L0 300 Z" fill="#86D3DE"/></svg></div>
+      <svg class="surfer" viewBox="0 0 160 120" aria-hidden="true"><path d="M14 98c30 8 100 8 132-6 4-2 3-7-1-7-40 4-90 6-128 5-6 0-8 6-3 8z" fill="#FFFFFF" stroke="#0B3442" stroke-width="3"/><path d="M78 88l-14-22 18-14 16 14-6 22" fill="none" stroke="#0B3442" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 52l-6-18" stroke="#0B3442" stroke-width="9" stroke-linecap="round"/><path d="M78 40l-26 6M80 40l24-10" stroke="#0B3442" stroke-width="6" stroke-linecap="round"/><circle cx="74" cy="22" r="9" fill="#0B3442"/></svg>
+      <div class="layer l3"><svg viewBox="0 0 2880 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q90 20 180 40 T360 40 T540 40 T720 40 T900 40 T1080 40 T1260 40 T1440 40 T1620 40 T1800 40 T1980 40 T2160 40 T2340 40 T2520 40 T2700 40 T2880 40 L2880 300 L0 300 Z" fill="#2FA3B8"/></svg></div>
+      <div class="layer l4"><svg viewBox="0 0 2880 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q72 10 144 24 T288 24 T432 24 T576 24 T720 24 T864 24 T1008 24 T1152 24 T1296 24 T1440 24 T1584 24 T1728 24 T1872 24 T2016 24 T2160 24 T2304 24 T2448 24 T2592 24 T2736 24 T2880 24 L2880 300 L0 300 Z" fill="#0B3442"/></svg></div>
+    </div>
+  </section>
+
+  <section class="ribbon"><div class="mq "><div class="mq-track" style="--mq-dur:48s"><div class="mq-set"><span class="mq-item">Lessons seven mornings a week</span><span class="sep" aria-hidden="true"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg></span><span class="mq-item">Kids from age 7</span><span class="sep" aria-hidden="true"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg></span><span class="mq-item">School holiday camps</span><span class="sep" aria-hidden="true"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg></span><span class="mq-item">Six people per coach, never more</span><span class="sep" aria-hidden="true"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg></span><span class="mq-item">Wetsuits in every size</span><span class="sep" aria-hidden="true"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg></span><span class="mq-item">Soft boards for every lesson</span><span class="sep" aria-hidden="true"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg></span></div><div class="mq-set" aria-hidden="true"><span class="mq-item">Lessons seven mornings a week</span><span class="sep" aria-hidden="true"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg></span><span class="mq-item">Kids from age 7</span><span class="sep" aria-hidden="true"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg></span><span class="mq-item">School holiday camps</span><span class="sep" aria-hidden="true"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg></span><span class="mq-item">Six people per coach, never more</span><span class="sep" aria-hidden="true"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg></span><span class="mq-item">Wetsuits in every size</span><span class="sep" aria-hidden="true"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg></span><span class="mq-item">Soft boards for every lesson</span><span class="sep" aria-hidden="true"><svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg></span></div></div></div></section>
+
+  <section class="intro"><div class="wrap intro-in">
+    <p class="hd stmt"><span class="rw" style="--i:0">We</span> <span class="rw" style="--i:1">teach</span> <span class="rw" style="--i:2">at</span> <span class="rw" style="--i:3">the</span> <span class="rw" style="--i:4">gentle</span> <span class="rw" style="--i:5">end</span> <span class="rw" style="--i:6">of</span> <span class="rw" style="--i:7">the</span> <span class="rw" style="--i:8">beach,</span> <span class="rw" style="--i:9">in</span> <span class="rw" style="--i:10">waist-deep</span> <span class="rw" style="--i:11">whitewater,</span> <span class="rw" style="--i:12">with</span> <span class="rw" style="--i:13">six</span> <span class="rw" style="--i:14">people</span> <span class="rw" style="--i:15">per</span> <span class="rw" style="--i:16">coach</span> <span class="rw" style="--i:17">at</span> <span class="rw" style="--i:18">most.</span> <span class="rw" style="--i:19">You&#x27;ll</span> <span class="rw" style="--i:20">learn</span> <span class="rw" style="--i:21">how</span> <span class="rw" style="--i:22">the</span> <span class="rw" style="--i:23">ocean</span> <span class="rw" style="--i:24">works,</span> <span class="rw" style="--i:25">not</span> <span class="rw" style="--i:26">just</span> <span class="rw" style="--i:27">how</span> <span class="rw" style="--i:28">to</span> <span class="rw" style="--i:29">stand</span> <span class="rw" style="--i:30">up.</span></p>
+    <div class="intro-side rv"><p>Swell is a small crew of local coaches. We've been teaching first-timers, kids and nervous starters on this beach for eleven years.</p><button type="button" class="btn btn-s" data-go="coaches">Meet the coaches</button></div>
+  </div></section>
+
+  <section class="lp" id="lessons">
+    <div class="wrap lp-head"><h2 class="hd rv" style="font-size:clamp(40px,5vw,64px)">Five ways to get in the water</h2><button type="button" class="btn btn-s" data-go="lessons">All lessons and prices</button></div>
+    <div class="wrap lp-vp">
+      <div class="lp-track">
+        
+        <article class="lc t1">
+          <div class="lc-wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q60 16 120 30 T240 30 T360 30 T480 30 T600 30 T720 30 T840 30 T960 30 T1080 30 T1200 30 T1320 30 T1440 30 L1440 120 L0 120 Z" fill="#FFFFFF"/></svg></div>
+          <span class="ls-tag">Most booked</span>
+          <h3 class="hd" style="font-size:36px">First Wave</h3>
+          <p style="font-size:15px;font-weight:600">2 hours, Beginners</p>
+          <p style="font-size:16px">Beach safety, paddling and your pop-up on the sand, then standing up in waist-deep whitewater with a coach beside you.</p>
+          <div class="lc-foot"><p class="price">$79<small style="color:var(--ink)">per person</small></p><button type="button" class="btn lc-book" aria-label="Book First Wave" data-book="first">Book</button></div>
+        </article>
+        
+        <article class="lc t2">
+          <div class="lc-wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q60 16 120 30 T240 30 T360 30 T480 30 T600 30 T720 30 T840 30 T960 30 T1080 30 T1200 30 T1320 30 T1440 30 L1440 120 L0 120 Z" fill="#FFFFFF"/></svg></div>
+          <span class="ls-tag">Weekends</span>
+          <h3 class="hd" style="font-size:36px">Grommets</h3>
+          <p style="font-size:15px;font-weight:600">90 minutes, Kids</p>
+          <p style="font-size:16px">Water safety, beach games and lots of whitewater rides. Parents watch from the sand, and we keep the groups small.</p>
+          <div class="lc-foot"><p class="price">$65<small style="color:var(--ink)">per child</small></p><button type="button" class="btn lc-book" aria-label="Book Grommets" data-book="grom">Book</button></div>
+        </article>
+        
+        <article class="lc t3">
+          <div class="lc-wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q60 16 120 30 T240 30 T360 30 T480 30 T600 30 T720 30 T840 30 T960 30 T1080 30 T1200 30 T1320 30 T1440 30 L1440 120 L0 120 Z" fill="#FFFFFF"/></svg></div>
+          
+          <h3 class="hd" style="font-size:36px">Private lesson</h3>
+          <p style="font-size:15px;font-weight:600">90 minutes, Any level</p>
+          <p style="font-size:16px">One coach, your pace. Good for nervous starters, or for fixing the one thing that keeps knocking you off the board.</p>
+          <div class="lc-foot"><p class="price">$169<small style="color:var(--ink)">per session</small></p><button type="button" class="btn lc-book" aria-label="Book Private lesson" data-book="private">Book</button></div>
+        </article>
+        
+        <article class="lc t4">
+          <div class="lc-wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q60 16 120 30 T240 30 T360 30 T480 30 T600 30 T720 30 T840 30 T960 30 T1080 30 T1200 30 T1320 30 T1440 30 L1440 120 L0 120 Z" fill="#FFFFFF"/></svg></div>
+          <span class="ls-tag">Filmed</span>
+          <h3 class="hd" style="font-size:36px">Next Level</h3>
+          <p style="font-size:15px;font-weight:600">2 hours, Improvers</p>
+          <p style="font-size:16px">Out the back on green waves: paddling into unbroken waves, angling along the face and reading the sets. Filmed and reviewed after.</p>
+          <div class="lc-foot"><p class="price">$95<small style="color:var(--ink)">per person</small></p><button type="button" class="btn lc-book" aria-label="Book Next Level" data-book="next">Book</button></div>
+        </article>
+        
+        <article class="lc t5">
+          <div class="lc-wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q60 16 120 30 T240 30 T360 30 T480 30 T600 30 T720 30 T840 30 T960 30 T1080 30 T1200 30 T1320 30 T1440 30 L1440 120 L0 120 Z" fill="#FFFFFF"/></svg></div>
+          <span class="ls-tag">Save $50</span>
+          <h3 class="hd" style="font-size:36px">Five-lesson pack</h3>
+          <p style="font-size:15px;font-weight:600">5 lessons of 2 hours, Beginners</p>
+          <p style="font-size:16px">Five First Wave lessons to use within three months. Book your first one now and the rest whenever the surf looks good.</p>
+          <div class="lc-foot"><p class="price">$345<small style="color:var(--ink)">per person</small></p><button type="button" class="btn lc-book" aria-label="Book Five-lesson pack" data-book="pack">Book</button></div>
+        </article>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="steps"><div class="wrap steps-in">
+    <div class="steps-l">
+      <h2 class="hd" style="font-size:clamp(40px,5vw,64px)">How your first lesson runs</h2>
+      <p style="font-size:19px;color:var(--muted)">Two hours, start to finish. Most of it in the water.</p>
+      <button type="button" class="btn btn-p" data-book="">Book a lesson</button>
+    </div>
+    <ol class="steps-r">
+      <span class="st-line" aria-hidden="true"><svg viewBox="0 0 40 1000" preserveAspectRatio="none"><path pathLength="1" d="M20 0 L17.3 8 L14.7 16 L12.3 24 L10.2 32 L8.5 40 L7.2 48 L6.3 56 L6 64 L6.2 72 L6.9 80 L8.1 88 L9.7 96 L11.8 104 L14.1 112 L16.6 120 L19.3 128 L22 136 L24.6 144 L27.1 152 L29.3 160 L31.1 168 L32.5 176 L33.5 184 L34 192 L33.9 200 L33.3 208 L32.2 216 L30.7 224 L28.8 232 L26.5 240 L24 248 L21.4 256 L18.6 264 L16 272 L13.5 280 L11.2 288 L9.3 296 L7.8 304 L6.7 312 L6.1 320 L6 328 L6.5 336 L7.5 344 L8.9 352 L10.7 360 L12.9 368 L15.4 376 L18 384 L20.7 392 L23.4 400 L25.9 408 L28.2 416 L30.3 424 L31.9 432 L33.1 440 L33.8 448 L34 456 L33.7 464 L32.8 472 L31.5 480 L29.8 488 L27.7 496 L25.3 504 L22.7 512 L20 520 L17.3 528 L14.7 536 L12.3 544 L10.2 552 L8.5 560 L7.2 568 L6.3 576 L6 584 L6.2 592 L6.9 600 L8.1 608 L9.7 616 L11.8 624 L14.1 632 L16.6 640 L19.3 648 L22 656 L24.6 664 L27.1 672 L29.3 680 L31.1 688 L32.5 696 L33.5 704 L34 712 L33.9 720 L33.3 728 L32.2 736 L30.7 744 L28.8 752 L26.5 760 L24 768 L21.4 776 L18.6 784 L16 792 L13.5 800 L11.2 808 L9.3 816 L7.8 824 L6.7 832 L6.1 840 L6 848 L6.5 856 L7.5 864 L8.9 872 L10.7 880 L12.9 888 L15.4 896 L18 904 L20.7 912 L23.4 920 L25.9 928 L28.2 936 L30.3 944 L31.9 952 L33.1 960 L33.8 968 L34 976 L33.7 984 L32.8 992 L31.5 1000" fill="none" stroke="#1C8FA8" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
+      <li class="st rv"><span class="st-n" aria-hidden="true">1</span><h3 class="hd">Meet at the blue van</h3><p>Arrive 15 minutes early. We fit your wetsuit, choose your board and lock away your keys.</p></li><li class="st rv"><span class="st-n" aria-hidden="true">2</span><h3 class="hd">Learn on the sand</h3><p>Twenty minutes on rips, safety and the pop-up, practised on the sand until it feels natural.</p></li><li class="st rv"><span class="st-n" aria-hidden="true">3</span><h3 class="hd">Ride the whitewater</h3><p>Your coach stands beside you in waist-deep water and calls each wave for you, so you only have to paddle and stand.</p></li><li class="st rv"><span class="st-n" aria-hidden="true">4</span><h3 class="hd">Photos and a plan</h3><p>We send your photos that night, with two things to work on next time you paddle out.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="cond"><div class="wrap"><div class="cond-box">
+    <div class="cond-lines" aria-hidden="true"><svg viewBox="0 0 2880 300" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#5FC3D3" stroke-width="2"><path d="M0 60 Q90 44 180 60 T360 60 T540 60 T720 60 T900 60 T1080 60 T1260 60 T1440 60 T1620 60 T1800 60 T1980 60 T2160 60 T2340 60 T2520 60 T2700 60 T2880 60" opacity="1.0"/><path d="M0 110 Q90 90 180 110 T360 110 T540 110 T720 110 T900 110 T1080 110 T1260 110 T1440 110 T1620 110 T1800 110 T1980 110 T2160 110 T2340 110 T2520 110 T2700 110 T2880 110" opacity="0.8200000000000001"/><path d="M0 160 Q90 136 180 160 T360 160 T540 160 T720 160 T900 160 T1080 160 T1260 160 T1440 160 T1620 160 T1800 160 T1980 160 T2160 160 T2340 160 T2520 160 T2700 160 T2880 160" opacity="0.64"/><path d="M0 210 Q90 182 180 210 T360 210 T540 210 T720 210 T900 210 T1080 210 T1260 210 T1440 210 T1620 210 T1800 210 T1980 210 T2160 210 T2340 210 T2520 210 T2700 210 T2880 210" opacity="0.45999999999999996"/><path d="M0 260 Q90 228 180 260 T360 260 T540 260 T720 260 T900 260 T1080 260 T1260 260 T1440 260 T1620 260 T1800 260 T1980 260 T2160 260 T2340 260 T2520 260 T2700 260 T2880 260" opacity="0.28"/></svg></div>
+    <div class="cond-l">
+      <p class="pill-on"><span class="dot" aria-hidden="true"></span>Lessons are on this morning</p>
+      <h2 class="hd" style="font-size:clamp(38px,4.4vw,58px)">Clean waves and a light offshore breeze</h2>
+      <p style="color:#D2EDF2;max-width:460px">We check the beach at 6 am every day. If it's too big or flat, we text you by 6:30 and move your lesson for free.</p>
+      <button type="button" class="btn btn-p" data-go="report">Open the surf report</button>
+      <p style="font-size:13px;color:#A8D3DC">Sample conditions for this demo.</p>
+    </div>
+    <dl class="cond-r">
+      <div><dt><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg>Swell</dt><dd>1.2 m</dd></div>
+      <div><dt><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Period</dt><dd>11 s</dd></div>
+      <div><dt><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg>Wind</dt><dd>8 kn</dd></div>
+      <div><dt><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg>Water</dt><dd>21&#176;</dd></div>
+    </dl>
+  </div></div></section>
+
+
+  <section class="camp" id="camps"><div class="wrap">
+    <div class="camp-top">
+      <div class="camp-l rv">
+        <h2 class="hd">School holiday surf camps</h2>
+        <p>Five mornings in the water, Monday to Friday, in every NSW school holidays. Kids finish the week standing up, picking their own waves and knowing how to stay safe at the beach.</p>
+      </div>
+      <div class="camp-r">
+        <ul class="camp-facts"><li><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg>Ages 8 to 14</li><li><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>9 am to 12 pm</li><li><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 7.9-8 9-4.6-1.1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg>Four kids per coach</li><li><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 3.5c-5 1-12 8-13.5 15.5l1 1c7.5-1.5 14.5-8.5 15.5-13.5.3-1.8-1.2-3.3-3-3z"/><path d="M8 16l6-6"/></svg>Gear and morning tea included</li></ul>
+        <div class="camp-buy"><p class="price">$320<small>per child, for the week</small></p><button type="button" class="btn btn-p" data-book="camp">Book a camp week</button></div>
+      </div>
+    </div>
+    <ol class="camp-week" tabindex="0" aria-label="A camp week, Monday to Friday"><li class="cd"><div class="cd-txt"><p class="cd-day">Monday</p><h3 class="hd">Beach safety and first rides</h3><p>Flags, rips and how to fall safely, then lots of whitewater rides lying on the board.</p></div><div class="cd-sea" style="--h:40px;--d:0" aria-hidden="true"><div class="w w1"><svg viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q60 5 120 14 T240 14 T360 14 T480 14 T600 14 T720 14 T840 14 T960 14 L960 120 L0 120 Z" fill="#86D3DE"/></svg></div><div class="w w2"><svg viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 Q45 5 90 12 T180 12 T270 12 T360 12 T450 12 T540 12 T630 12 T720 12 T810 12 T900 12 T990 12 L960 120 L0 120 Z" fill="#2FA3B8"/></svg></div></div></li><li class="cd"><div class="cd-txt"><p class="cd-day">Tuesday</p><h3 class="hd">Paddling and the pop-up</h3><p>Practise on the sand first, then pop up on real waves with a coach close by.</p></div><div class="cd-sea" style="--h:60px;--d:1" aria-hidden="true"><div class="w w1"><svg viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q60 5 120 14 T240 14 T360 14 T480 14 T600 14 T720 14 T840 14 T960 14 L960 120 L0 120 Z" fill="#86D3DE"/></svg></div><div class="w w2"><svg viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 Q45 5 90 12 T180 12 T270 12 T360 12 T450 12 T540 12 T630 12 T720 12 T810 12 T900 12 T990 12 L960 120 L0 120 Z" fill="#2FA3B8"/></svg></div></div></li><li class="cd"><div class="cd-txt"><p class="cd-day">Wednesday</p><h3 class="hd">Standing all the way in</h3><p>Riding the whitewater to the beach and steering clear of other surfers.</p></div><div class="cd-sea" style="--h:80px;--d:2" aria-hidden="true"><div class="w w1"><svg viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q60 5 120 14 T240 14 T360 14 T480 14 T600 14 T720 14 T840 14 T960 14 L960 120 L0 120 Z" fill="#86D3DE"/></svg></div><div class="w w2"><svg viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 Q45 5 90 12 T180 12 T270 12 T360 12 T450 12 T540 12 T630 12 T720 12 T810 12 T900 12 T990 12 L960 120 L0 120 Z" fill="#2FA3B8"/></svg></div></div></li><li class="cd"><div class="cd-txt"><p class="cd-day">Thursday</p><h3 class="hd">Reading the waves</h3><p>Spotting the sets, picking a wave and paddling into it without a push.</p></div><div class="cd-sea" style="--h:100px;--d:3" aria-hidden="true"><div class="w w1"><svg viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q60 5 120 14 T240 14 T360 14 T480 14 T600 14 T720 14 T840 14 T960 14 L960 120 L0 120 Z" fill="#86D3DE"/></svg></div><div class="w w2"><svg viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 Q45 5 90 12 T180 12 T270 12 T360 12 T450 12 T540 12 T630 12 T720 12 T810 12 T900 12 T990 12 L960 120 L0 120 Z" fill="#2FA3B8"/></svg></div></div></li><li class="cd"><div class="cd-txt"><p class="cd-day">Friday</p><h3 class="hd">Mini comp and certificates</h3><p>A friendly comp with photos for parents and a certificate to take home.</p></div><div class="cd-sea" style="--h:120px;--d:4" aria-hidden="true"><span class="cd-sun"></span><div class="w w1"><svg viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q60 5 120 14 T240 14 T360 14 T480 14 T600 14 T720 14 T840 14 T960 14 L960 120 L0 120 Z" fill="#86D3DE"/></svg></div><div class="w w2"><svg viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 Q45 5 90 12 T180 12 T270 12 T360 12 T450 12 T540 12 T630 12 T720 12 T810 12 T900 12 T990 12 L960 120 L0 120 Z" fill="#2FA3B8"/></svg></div></div></li></ol>
+  </div></section>
+
+  <section class="rev">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px"><h2 class="hd rv" style="font-size:clamp(40px,5vw,64px)">What first-timers say</h2><p style="font-size:14px;color:var(--muted)">Sample reviews for this demo.</p></div>
+    <div class="mq "><div class="mq-track" style="--mq-dur:60s"><div class="mq-set"><span class="mq-item"><figure class="rc"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><blockquote>Stood up on my third wave. I&#x27;m 46 and had never surfed before.</blockquote><figcaption><b style="color:var(--ink)">Mel</b>, First Wave</figcaption></figure></span><span class="mq-item"><figure class="rc"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><blockquote>The coaches were so calm with my nervous 8-year-old. She&#x27;s begging to go back.</blockquote><figcaption><b style="color:var(--ink)">Sam</b>, Grommets</figcaption></figure></span><span class="mq-item"><figure class="rc"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><blockquote>One private lesson fixed my pop-up. Should have done it years ago.</blockquote><figcaption><b style="color:var(--ink)">Josh</b>, Private lesson</figcaption></figure></span></div><div class="mq-set" aria-hidden="true"><span class="mq-item"><figure class="rc"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><blockquote>Stood up on my third wave. I&#x27;m 46 and had never surfed before.</blockquote><figcaption><b style="color:var(--ink)">Mel</b>, First Wave</figcaption></figure></span><span class="mq-item"><figure class="rc"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><blockquote>The coaches were so calm with my nervous 8-year-old. She&#x27;s begging to go back.</blockquote><figcaption><b style="color:var(--ink)">Sam</b>, Grommets</figcaption></figure></span><span class="mq-item"><figure class="rc"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><blockquote>One private lesson fixed my pop-up. Should have done it years ago.</blockquote><figcaption><b style="color:var(--ink)">Josh</b>, Private lesson</figcaption></figure></span></div></div></div><div class="mq "><div class="mq-track mq-rev" style="--mq-dur:66s"><div class="mq-set"><span class="mq-item"><figure class="rc"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><blockquote>Booked in a minute, then got a text that morning with the conditions.</blockquote><figcaption><b style="color:var(--ink)">Priya</b>, First Wave</figcaption></figure></span><span class="mq-item"><figure class="rc"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><blockquote>Seeing myself on video made everything click. Catching green waves now.</blockquote><figcaption><b style="color:var(--ink)">Tom</b>, Next Level</figcaption></figure></span><span class="mq-item"><figure class="rc"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><blockquote>Did this as a team day. Fourteen of us, and everyone stood up at least once.</blockquote><figcaption><b style="color:var(--ink)">Hana</b>, Group booking</figcaption></figure></span></div><div class="mq-set" aria-hidden="true"><span class="mq-item"><figure class="rc"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><blockquote>Booked in a minute, then got a text that morning with the conditions.</blockquote><figcaption><b style="color:var(--ink)">Priya</b>, First Wave</figcaption></figure></span><span class="mq-item"><figure class="rc"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><blockquote>Seeing myself on video made everything click. Catching green waves now.</blockquote><figcaption><b style="color:var(--ink)">Tom</b>, Next Level</figcaption></figure></span><span class="mq-item"><figure class="rc"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><blockquote>Did this as a team day. Fourteen of us, and everyone stood up at least once.</blockquote><figcaption><b style="color:var(--ink)">Hana</b>, Group booking</figcaption></figure></span></div></div></div>
+  </section>
+
+  <section class="faqs" id="faq"><div class="wrap faqs-in">
+    <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start" class="rv">
+      <h2 class="hd" style="font-size:clamp(40px,5vw,60px)">Questions people ask before their first lesson</h2>
+      <p style="color:var(--muted)">Still unsure? Call Tash on (02) 5550 3194. She's usually on the beach, so leave a message.</p>
+    </div>
+    <div class="faq "><details><summary>I&#x27;m not a strong swimmer. Can I still learn?<span class="pm" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes, if you&#x27;re comfortable in water up to your waist. Beginner lessons stay in the shallow whitewater, a coach is always within arm&#x27;s reach, and your board floats you the whole time.</p></details><details><summary>What happens if the surf is too big, or flat?<span class="pm" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>We check the beach at 6 am. If it isn&#x27;t safe or there are no waves, we text you by 6:30 am and move your lesson to any day you like, free.</p></details><details><summary>What should I bring?<span class="pm" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Swimmers, a towel and a water bottle. We supply the board, wetsuit, rash vest and reef-safe sunscreen. Leave valuables at home or with us at the van.</p></details><details><summary>How old do kids need to be?<span class="pm" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Grommets lessons are for ages 7 to 13 and run on weekends. From 14, kids can join the adult First Wave lessons with a parent&#x27;s okay.</p></details><details><summary>Can I change or cancel my booking?<span class="pm" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Change your day for free up to 24 hours before. Cancel more than 48 hours out for a full refund. Weather changes are always free.</p></details><details><summary>Do you run lessons for groups and work teams?<span class="pm" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. We run private group sessions for up to 18 people, with one coach for every six. Call us and we&#x27;ll find a morning that suits the tide.</p></details><details><summary>Is there parking and somewhere to get changed?<span class="pm" aria-hidden="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>There&#x27;s paid street parking and a car park near the beach, plus change rooms and showers at the surf club next to where we meet.</p></details></div>
+  </div></section>
+
+  <section class="cta"><div class="wrap"><div class="cta-box">
+    <h2 class="hd cta-h"><span class="sr-only">Your first wave is waiting</span><span aria-hidden="true"><span class="ww"><span class="wl" style="--i:0">Y</span><span class="wl" style="--i:1">o</span><span class="wl" style="--i:2">u</span><span class="wl" style="--i:3">r</span></span> <span class="ww"><span class="wl" style="--i:5">f</span><span class="wl" style="--i:6">i</span><span class="wl" style="--i:7">r</span><span class="wl" style="--i:8">s</span><span class="wl" style="--i:9">t</span></span> <span class="ww"><span class="wl" style="--i:11">w</span><span class="wl" style="--i:12">a</span><span class="wl" style="--i:13">v</span><span class="wl" style="--i:14">e</span></span> <span class="ww"><span class="wl" style="--i:16">i</span><span class="wl" style="--i:17">s</span></span> <span class="ww"><span class="wl" style="--i:19">w</span><span class="wl" style="--i:20">a</span><span class="wl" style="--i:21">i</span><span class="wl" style="--i:22">t</span><span class="wl" style="--i:23">i</span><span class="wl" style="--i:24">n</span><span class="wl" style="--i:25">g</span></span></span></h2>
+    <p>Lessons run seven mornings a week, all year round. The water's 21 degrees right now.</p>
+    <button type="button" class="btn btn-p" style="background:var(--ink);color:#FFFFFF" data-book="">Book a lesson</button>
+    <div class="cta-water" aria-hidden="true"><svg viewBox="0 0 2880 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q120 16 240 40 T480 40 T720 40 T960 40 T1200 40 T1440 40 T1680 40 T1920 40 T2160 40 T2400 40 T2640 40 T2880 40 L2880 210 L0 210 Z" fill="#86D3DE"/></svg></div>
+    <div class="cta-water cw2" aria-hidden="true"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q90 14 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30 T1620 30 T1800 30 T1980 30 T2160 30 T2340 30 T2520 30 T2700 30 T2880 30 L2880 120 L0 120 Z" fill="#2FA3B8"/></svg></div>
+  </div></div></section>
+</main>
+</div>
+
+<div data-view="lessons" hidden>
+<main id="main-lessons" class="pg">
+<section class="ph"><div class="wrap ph-in"><h1 class="hd ph-h"><span class="sr-only">Lessons and prices</span><span aria-hidden="true"><span class="ww"><span class="wl" style="--i:0">L</span><span class="wl" style="--i:1">e</span><span class="wl" style="--i:2">s</span><span class="wl" style="--i:3">s</span><span class="wl" style="--i:4">o</span><span class="wl" style="--i:5">n</span><span class="wl" style="--i:6">s</span></span> <span class="ww"><span class="wl" style="--i:8">a</span><span class="wl" style="--i:9">n</span><span class="wl" style="--i:10">d</span></span> <span class="ww"><span class="wl" style="--i:12">p</span><span class="wl" style="--i:13">r</span><span class="wl" style="--i:14">i</span><span class="wl" style="--i:15">c</span><span class="wl" style="--i:16">e</span><span class="wl" style="--i:17">s</span></span></span></h1><p class="ph-sub">Every lesson includes a soft board, a wetsuit and a coach who has taught hundreds of first-timers. Pick one, then choose a day that suits you.</p></div><div class="ph-wave" aria-hidden="true"><svg viewBox="0 0 2880 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q120 18 240 40 T480 40 T720 40 T960 40 T1200 40 T1440 40 T1680 40 T1920 40 T2160 40 T2400 40 T2640 40 T2880 40 L2880 90 L0 90 Z" fill="#FFFFFF"/></svg></div></section>
+<section class="sec-pg"><div class="wrap">
+  <div class="ls-grid">
+    
+    <article class="ls rv">
+      <div class="ls-top t1">
+        <span class="ls-tag">Most booked</span>
+        <h2 class="hd" style="font-size:38px">First Wave</h2>
+        <p style="max-width:460px">Beach safety, paddling and your pop-up on the sand, then standing up in waist-deep whitewater with a coach beside you.</p>
+      </div>
+      <div class="ls-body">
+        <div class="ls-meta">
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>2 hours</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg><span>Beginners</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg><span>Up to 6 people per coach</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Ages 14 and up</span></div>
+        </div>
+        <ul class="ls-inc"><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Soft board and wetsuit</span></li><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Rash vest and reef-safe sunscreen</span></li><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Photos from your session</span></li></ul>
+        <div class="ls-foot">
+          <p class="price">$79<small>per person</small></p>
+          <button type="button" class="btn btn-p" data-book="first">Book First Wave</button>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer on-dark">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <img src="../../assets/brand/codehaven-logo-white.svg" alt="CodeHaven" width="148" height="28">
-        <p>Custom websites for Sydney's local businesses.</p>
+    </article>
+    
+    <article class="ls rv">
+      <div class="ls-top t2">
+        <span class="ls-tag">Weekends</span>
+        <h2 class="hd" style="font-size:38px">Grommets</h2>
+        <p style="max-width:460px">Water safety, beach games and lots of whitewater rides. Parents watch from the sand, and we keep the groups small.</p>
       </div>
-      <address class="footer-col">
-        <a href="mailto:hello@codehaven.com.au">hello@codehaven.com.au</a>
-        <a href="tel:+61401431306">0401 431 306</a>
-        <span>Weekdays after 4 pm and Saturdays</span>
-      </address>
-      <nav aria-label="Footer">
-        <ul class="footer-col">
-          <li><a href="../../index.html#work">Our work</a></li>
-          <li><a href="../../index.html#pricing">Pricing</a></li>
-          <li><a href="../../index.html#faq">FAQ</a></li>
-          <li><a href="../../salon-websites.html">Salon websites</a></li>
-          <li><a href="../../web-design-northern-beaches.html">Northern Beaches web design</a></li>
-          <li><a href="../../contact.html">Contact</a></li>
-          <li><a href="../../privacy.html">Privacy policy</a></li>
-        </ul>
-      </nav>
-      <p class="footer-note">ABN 29 891 515 369. Based in Forestville, on Sydney's Northern Beaches.</p>
+      <div class="ls-body">
+        <div class="ls-meta">
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>90 minutes</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg><span>Kids</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg><span>Up to 4 kids per coach</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Ages 7 to 13</span></div>
+        </div>
+        <ul class="ls-inc"><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Kids soft board and wetsuit</span></li><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Rash vest and sunscreen</span></li><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A progress card to take home</span></li></ul>
+        <div class="ls-foot">
+          <p class="price">$65<small>per child</small></p>
+          <button type="button" class="btn btn-p" data-book="grom">Book Grommets</button>
+        </div>
+      </div>
+    </article>
+    
+    <article class="ls rv">
+      <div class="ls-top t3">
+        
+        <h2 class="hd" style="font-size:38px">Private lesson</h2>
+        <p style="max-width:460px">One coach, your pace. Good for nervous starters, or for fixing the one thing that keeps knocking you off the board.</p>
+      </div>
+      <div class="ls-body">
+        <div class="ls-meta">
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>90 minutes</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg><span>Any level</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg><span>1 or 2 people, one coach</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Ages 10 and up</span></div>
+        </div>
+        <ul class="ls-inc"><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Board and wetsuit if you need them</span></li><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A plan for your next sessions</span></li><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Bring a friend at no extra cost</span></li></ul>
+        <div class="ls-foot">
+          <p class="price">$169<small>per session</small></p>
+          <button type="button" class="btn btn-p" data-book="private">Book Private lesson</button>
+        </div>
+      </div>
+    </article>
+    
+    <article class="ls rv">
+      <div class="ls-top t4">
+        <span class="ls-tag">Filmed</span>
+        <h2 class="hd" style="font-size:38px">Next Level</h2>
+        <p style="max-width:460px">Out the back on green waves: paddling into unbroken waves, angling along the face and reading the sets. Filmed and reviewed after.</p>
+      </div>
+      <div class="ls-body">
+        <div class="ls-meta">
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>2 hours</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg><span>Improvers</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg><span>Up to 4 people per coach</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Ages 14 and up</span></div>
+        </div>
+        <ul class="ls-inc"><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Mid-length or soft board</span></li><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Filmed session and video review</span></li><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wetsuit and rash vest</span></li></ul>
+        <div class="ls-foot">
+          <p class="price">$95<small>per person</small></p>
+          <button type="button" class="btn btn-p" data-book="next">Book Next Level</button>
+        </div>
+      </div>
+    </article>
+    
+    <article class="ls rv">
+      <div class="ls-top t5">
+        <span class="ls-tag">Save $50</span>
+        <h2 class="hd" style="font-size:38px">Five-lesson pack</h2>
+        <p style="max-width:460px">Five First Wave lessons to use within three months. Book your first one now and the rest whenever the surf looks good.</p>
+      </div>
+      <div class="ls-body">
+        <div class="ls-meta">
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>5 lessons of 2 hours</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg><span>Beginners</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg><span>Up to 6 people per coach</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Ages 14 and up</span></div>
+        </div>
+        <ul class="ls-inc"><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Everything in First Wave</span></li><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Book the other four any time</span></li><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Use within 3 months</span></li></ul>
+        <div class="ls-foot">
+          <p class="price">$345<small>per person</small></p>
+          <button type="button" class="btn btn-p" data-book="pack">Book Five-lesson pack</button>
+        </div>
+      </div>
+    </article>
+    
+    <article class="ls rv">
+      <div class="ls-top t6">
+        <span class="ls-tag">School holidays</span>
+        <h2 class="hd" style="font-size:38px">Holiday camp</h2>
+        <p style="max-width:460px">Monday to Friday mornings in the school holidays: beach safety, surfing and ocean games, finishing with a mini comp on Friday.</p>
+      </div>
+      <div class="ls-body">
+        <div class="ls-meta">
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>5 mornings</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg><span>Kids</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg><span>Up to 4 kids per coach</span></div>
+          <div><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Ages 8 to 14</span></div>
+        </div>
+        <ul class="ls-inc"><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Board, wetsuit and rash vest all week</span></li><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Morning tea and sunscreen</span></li><li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Photos and a certificate on Friday</span></li></ul>
+        <div class="ls-foot">
+          <p class="price">$320<small>per child</small></p>
+          <button type="button" class="btn btn-p" data-book="camp">Book Holiday camp</button>
+        </div>
+      </div>
+    </article>
+    
+  </div>
+</div></section>
+<section class="sec-pg" style="padding-top:0"><div class="wrap">
+  <h2 class="hd rv" style="font-size:44px;margin-bottom:28px">Every lesson includes</h2>
+  <div class="kit">
+    <div class="rv"><svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 3.5c-5 1-12 8-13.5 15.5l1 1c7.5-1.5 14.5-8.5 15.5-13.5.3-1.8-1.2-3.3-3-3z"/><path d="M8 16l6-6"/></svg><b>A soft board</b><p style="font-size:15px;color:var(--muted)">Foam-topped and sized to you, so it's stable and gentle on knees.</p></div>
+    <div class="rv"><svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l1 4-2 1v13h-4V8L8 7z"/></svg><b>A wetsuit</b><p style="font-size:15px;color:var(--muted)">Clean, dry and in every size from kids 6 to adult 3XL.</p></div>
+    <div class="rv"><svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4H9z"/><path d="M8 7h8l1 14H7z"/><path d="M10 13h4"/></svg><b>Reef-safe sunscreen</b><p style="font-size:15px;color:var(--muted)">Zinc and SPF 50 at the van, plus rash vests for everyone.</p></div>
+    <div class="rv"><svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Your photos</b><p style="font-size:15px;color:var(--muted)">A coach shoots from the water and sends the best ones that night.</p></div>
+  </div>
+</div></section>
+</main>
+</div>
+
+<div data-view="report" hidden>
+<main id="main-report" class="pg">
+<section class="ph"><div class="wrap ph-in"><h1 class="hd ph-h"><span class="sr-only">Surf report</span><span aria-hidden="true"><span class="ww"><span class="wl" style="--i:0">S</span><span class="wl" style="--i:1">u</span><span class="wl" style="--i:2">r</span><span class="wl" style="--i:3">f</span></span> <span class="ww"><span class="wl" style="--i:5">r</span><span class="wl" style="--i:6">e</span><span class="wl" style="--i:7">p</span><span class="wl" style="--i:8">o</span><span class="wl" style="--i:9">r</span><span class="wl" style="--i:10">t</span></span></span></h1><p class="ph-sub">We check the beach every morning at 6 am and post the conditions here. Lessons run in most conditions, and we move you for free when they don't.</p></div><div class="ph-wave" aria-hidden="true"><svg viewBox="0 0 2880 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q120 18 240 40 T480 40 T720 40 T960 40 T1200 40 T1440 40 T1680 40 T1920 40 T2160 40 T2400 40 T2640 40 T2880 40 L2880 90 L0 90 Z" fill="#FFFFFF"/></svg></div></section>
+<section class="sec-pg"><div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap" class="rv">
+    <p class="pill-on"><span class="dot" aria-hidden="true"></span>All lessons are on this morning</p>
+    <p style="font-size:14px;color:var(--muted)">Checked at 6:02 am by Tash. Sample conditions for this demo.</p>
+  </div>
+  <div class="rp">
+    <div class="gauge rv"><p class="lbl"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/></svg>Swell</p><p class="big">1.2 m</p><p class="sub">Clean and easing through the day</p><div class="bars" aria-hidden="true"><span style="height:40%"></span><span style="height:55%"></span><span style="height:70%"></span><span style="height:62%"></span><span style="height:80%"></span><span style="height:74%"></span><span style="height:66%"></span><span style="height:58%"></span><span style="height:72%"></span><span style="height:86%"></span><span style="height:78%"></span><span style="height:64%"></span></div></div>
+    <div class="gauge rv"><p class="lbl"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Period</p><p class="big">11 s</p><p class="sub">Long gaps between sets, easy to paddle out</p></div>
+    <div class="gauge rv"><p class="lbl"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg>Wind</p><div style="display:flex;align-items:center;gap:14px"><p class="big">8 kn</p><span class="arrow-w" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(135deg)"><path d="M12 20V4M6 10l6-6 6 6"/></svg></span></div><p class="sub">Light northwest, blowing offshore</p></div>
+    <div class="gauge rv"><p class="lbl"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg>Water</p><p class="big">21&#176;C</p><p class="sub">A 3/2 wetsuit is plenty</p></div>
+  </div>
+  <div class="tide-card rv">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px">
+      <h2 class="hd" style="font-size:32px">Today's tide</h2>
+      <p style="font-size:15px;color:var(--muted)">High 5:48 am and 6:21 pm. Low 12:04 pm.</p>
     </div>
-  </footer>
+    <svg class="tide-svg" viewBox="0 0 1200 200" role="img" aria-label="Tide chart: high tide early morning and evening, low tide at midday">
+      <path d="M0 35.4 L10 35.8 L20 36.4 L30 37.2 L40 38.2 L50 39.4 L60 40.7 L70 42.2 L80 43.8 L90 45.6 L100 47.5 L110 49.6 L120 51.9 L130 54.3 L140 56.8 L150 59.4 L160 62.2 L170 65 L180 68 L190 71 L200 74.2 L210 77.4 L220 80.7 L230 84 L240 87.5 L250 90.9 L260 94.4 L270 97.9 L280 101.5 L290 105 L300 108.5 L310 112.1 L320 115.6 L330 119.1 L340 122.5 L350 126 L360 129.3 L370 132.6 L380 135.8 L390 139 L400 142 L410 145 L420 147.8 L430 150.6 L440 153.2 L450 155.7 L460 158.1 L470 160.4 L480 162.5 L490 164.4 L500 166.2 L510 167.8 L520 169.3 L530 170.6 L540 171.8 L550 172.8 L560 173.6 L570 174.2 L580 174.6 L590 174.9 L600 175 L610 174.9 L620 174.6 L630 174.2 L640 173.6 L650 172.8 L660 171.8 L670 170.6 L680 169.3 L690 167.8 L700 166.2 L710 164.4 L720 162.5 L730 160.4 L740 158.1 L750 155.7 L760 153.2 L770 150.6 L780 147.8 L790 145 L800 142 L810 139 L820 135.8 L830 132.6 L840 129.3 L850 126 L860 122.5 L870 119.1 L880 115.6 L890 112.1 L900 108.5 L910 105 L920 101.5 L930 97.9 L940 94.4 L950 90.9 L960 87.5 L970 84 L980 80.7 L990 77.4 L1000 74.2 L1010 71 L1020 68 L1030 65 L1040 62.2 L1050 59.4 L1060 56.8 L1070 54.3 L1080 51.9 L1090 49.6 L1100 47.5 L1110 45.6 L1120 43.8 L1130 42.2 L1140 40.7 L1150 39.4 L1160 38.2 L1170 37.2 L1180 36.4 L1190 35.8 L1200 35.4 L1200 200 L0 200 Z" fill="var(--panel)"/>
+      <path class="tide-path" pathLength="1" d="M0 35.4 L10 35.8 L20 36.4 L30 37.2 L40 38.2 L50 39.4 L60 40.7 L70 42.2 L80 43.8 L90 45.6 L100 47.5 L110 49.6 L120 51.9 L130 54.3 L140 56.8 L150 59.4 L160 62.2 L170 65 L180 68 L190 71 L200 74.2 L210 77.4 L220 80.7 L230 84 L240 87.5 L250 90.9 L260 94.4 L270 97.9 L280 101.5 L290 105 L300 108.5 L310 112.1 L320 115.6 L330 119.1 L340 122.5 L350 126 L360 129.3 L370 132.6 L380 135.8 L390 139 L400 142 L410 145 L420 147.8 L430 150.6 L440 153.2 L450 155.7 L460 158.1 L470 160.4 L480 162.5 L490 164.4 L500 166.2 L510 167.8 L520 169.3 L530 170.6 L540 171.8 L550 172.8 L560 173.6 L570 174.2 L580 174.6 L590 174.9 L600 175 L610 174.9 L620 174.6 L630 174.2 L640 173.6 L650 172.8 L660 171.8 L670 170.6 L680 169.3 L690 167.8 L700 166.2 L710 164.4 L720 162.5 L730 160.4 L740 158.1 L750 155.7 L760 153.2 L770 150.6 L780 147.8 L790 145 L800 142 L810 139 L820 135.8 L830 132.6 L840 129.3 L850 126 L860 122.5 L870 119.1 L880 115.6 L890 112.1 L900 108.5 L910 105 L920 101.5 L930 97.9 L940 94.4 L950 90.9 L960 87.5 L970 84 L980 80.7 L990 77.4 L1000 74.2 L1010 71 L1020 68 L1030 65 L1040 62.2 L1050 59.4 L1060 56.8 L1070 54.3 L1080 51.9 L1090 49.6 L1100 47.5 L1110 45.6 L1120 43.8 L1130 42.2 L1140 40.7 L1150 39.4 L1160 38.2 L1170 37.2 L1180 36.4 L1190 35.8 L1200 35.4" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <line x1="350" y1="10" x2="350" y2="200" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 6"/>
+      <circle cx="350" cy="126" r="10" fill="var(--ink)"/>
+      <text x="366" y="112" font-size="18" font-weight="700" fill="var(--ink)" font-family="inherit">Your 9:30 lesson</text>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px"><span>6 am</span><span>9 am</span><span>12 pm</span><span>3 pm</span><span>6 pm</span></div>
+  </div>
+  <div>
+    <h2 class="hd rv" style="font-size:32px;margin-bottom:18px">The week ahead</h2>
+    <div class="week"><div class="wk rv"><b style="font-size:15px">Today</b><span class="col" style="height:50px;animation-delay:0ms"></span><span style="font-weight:800">1.2 m</span><small style="font-size:12px;color:var(--muted)">Lessons on</small></div><div class="wk rv"><b style="font-size:15px">Fri</b><span class="col" style="height:44px;animation-delay:40ms"></span><span style="font-weight:800">1.0 m</span><small style="font-size:12px;color:var(--muted)">Lessons on</small></div><div class="wk rv"><b style="font-size:15px">Sat</b><span class="col" style="height:38px;animation-delay:80ms"></span><span style="font-weight:800">0.8 m</span><small style="font-size:12px;color:var(--muted)">Lessons on</small></div><div class="wk rv"><b style="font-size:15px">Sun</b><span class="col" style="height:62px;animation-delay:120ms"></span><span style="font-weight:800">1.6 m</span><small style="font-size:12px;color:var(--muted)">Lessons on</small></div><div class="wk rv"><b style="font-size:15px">Mon</b><span class="col" style="height:86px;animation-delay:160ms"></span><span style="font-weight:800">2.4 m</span><small style="font-size:12px;color:var(--muted)">Sheltered spot</small></div><div class="wk rv"><b style="font-size:15px">Tue</b><span class="col" style="height:56px;animation-delay:200ms"></span><span style="font-weight:800">1.4 m</span><small style="font-size:12px;color:var(--muted)">Lessons on</small></div><div class="wk rv"><b style="font-size:15px">Wed</b><span class="col" style="height:32px;animation-delay:240ms"></span><span style="font-weight:800">0.6 m</span><small style="font-size:12px;color:var(--muted)">Lessons on</small></div></div>
+  </div>
+  <div class="tide-card rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px">
+    <div><h2 class="hd" style="font-size:28px;margin-bottom:10px">How we decide</h2><p style="color:var(--muted)">Beginner lessons need small, clean whitewater. Over about 2 metres, we move to the sheltered corner of the beach. If that's not safe either, we text you by 6:30 am.</p></div>
+    <div><h2 class="hd" style="font-size:28px;margin-bottom:10px">Want a text each morning?</h2><p style="color:var(--muted)">Everyone with a booking gets a short message at 6:30 am with the conditions and where to meet.</p></div>
+    <div style="display:flex;align-items:flex-end"><button type="button" class="btn btn-p" data-book="">Book a lesson</button></div>
+  </div>
+</div></section>
+</main>
+</div>
+
+<div data-view="coaches" hidden>
+<main id="main-coaches" class="pg">
+<section class="ph"><div class="wrap ph-in"><h1 class="hd ph-h"><span class="sr-only">Meet the coaches</span><span aria-hidden="true"><span class="ww"><span class="wl" style="--i:0">M</span><span class="wl" style="--i:1">e</span><span class="wl" style="--i:2">e</span><span class="wl" style="--i:3">t</span></span> <span class="ww"><span class="wl" style="--i:5">t</span><span class="wl" style="--i:6">h</span><span class="wl" style="--i:7">e</span></span> <span class="ww"><span class="wl" style="--i:9">c</span><span class="wl" style="--i:10">o</span><span class="wl" style="--i:11">a</span><span class="wl" style="--i:12">c</span><span class="wl" style="--i:13">h</span><span class="wl" style="--i:14">e</span><span class="wl" style="--i:15">s</span></span></span></h1><p class="ph-sub">A small crew of locals who love seeing someone stand up for the first time. Every one of us still remembers our own first wave.</p></div><div class="ph-wave" aria-hidden="true"><svg viewBox="0 0 2880 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q120 18 240 40 T480 40 T720 40 T960 40 T1200 40 T1440 40 T1680 40 T1920 40 T2160 40 T2400 40 T2640 40 T2880 40 L2880 90 L0 90 Z" fill="#FFFFFF"/></svg></div></section>
+<section class="sec-pg"><div class="wrap"><div class="co-grid"><article class="co rv" style="animation-delay:0ms"><div class="co-pic"><svg viewBox="0 0 200 200" role="img" aria-label="Illustrated coach portrait" style="width:100%;height:auto;display:block"><rect width="200" height="200" fill="#FFE3A3"/><path d="M36 200c4-40 30-62 64-62s60 22 64 62z" fill="#0B3442"/><path d="M88 138h24l-12 26z" fill="#FFFFFF" opacity=".9"/><rect x="89" y="112" width="22" height="30" rx="8" fill="#C68B5E"/><ellipse cx="100" cy="88" rx="30" ry="34" fill="#C68B5E"/><circle cx="100" cy="40" r="14" fill="#2B1B12"/><path d="M68 84c0-24 14-38 32-38s32 14 32 38c-4-14-16-22-32-22s-28 8-32 22z" fill="#2B1B12"/></svg></div><div class="co-txt"><h3 class="hd" style="font-size:26px">Tash</h3><p style="font-weight:700;font-size:15px;color:var(--accent-text)">Head coach</p><p style="font-size:15px;color:var(--muted)">Has taught on this beach for eleven years. Will have you laughing before you hit the water.</p></div></article><article class="co rv" style="animation-delay:60ms"><div class="co-pic"><svg viewBox="0 0 200 200" role="img" aria-label="Illustrated coach portrait" style="width:100%;height:auto;display:block"><rect width="200" height="200" fill="#BFE7F0"/><path d="M36 200c4-40 30-62 64-62s60 22 64 62z" fill="#14505E"/><path d="M88 138h24l-12 26z" fill="#FFFFFF" opacity=".9"/><rect x="89" y="112" width="22" height="30" rx="8" fill="#8D5A3B"/><ellipse cx="100" cy="88" rx="30" ry="34" fill="#8D5A3B"/><path d="M68 82c0-22 14-36 32-36s32 14 32 36c-6-10-18-15-32-15s-26 5-32 15z" fill="#1A1A1A"/></svg></div><div class="co-txt"><h3 class="hd" style="font-size:26px">Marco</h3><p style="font-weight:700;font-size:15px;color:var(--accent-text)">Coach, Next Level</p><p style="font-size:15px;color:var(--muted)">Former junior competitor who now films and breaks down every wave you catch.</p></div></article><article class="co rv" style="animation-delay:120ms"><div class="co-pic"><svg viewBox="0 0 200 200" role="img" aria-label="Illustrated coach portrait" style="width:100%;height:auto;display:block"><rect width="200" height="200" fill="#FFD0C2"/><path d="M36 200c4-40 30-62 64-62s60 22 64 62z" fill="#0B3442"/><path d="M88 138h24l-12 26z" fill="#FFFFFF" opacity=".9"/><rect x="89" y="112" width="22" height="30" rx="8" fill="#F1C6A6"/><ellipse cx="100" cy="88" rx="30" ry="34" fill="#F1C6A6"/><path d="M64 120c-4-48 10-74 36-74s40 26 36 74l-10-4c2-26-6-44-26-46-20 2-28 20-26 46z" fill="#B5532F"/></svg></div><div class="co-txt"><h3 class="hd" style="font-size:26px">Ruby</h3><p style="font-weight:700;font-size:15px;color:var(--accent-text)">Coach, Grommets</p><p style="font-size:15px;color:var(--muted)">Primary teacher on weekdays. Runs the kids program and the beach games.</p></div></article><article class="co rv" style="animation-delay:180ms"><div class="co-pic"><svg viewBox="0 0 200 200" role="img" aria-label="Illustrated coach portrait" style="width:100%;height:auto;display:block"><rect width="200" height="200" fill="#D7F2D9"/><path d="M36 200c4-40 30-62 64-62s60 22 64 62z" fill="#14505E"/><path d="M88 138h24l-12 26z" fill="#FFFFFF" opacity=".9"/><rect x="89" y="112" width="22" height="30" rx="8" fill="#6B4329"/><ellipse cx="100" cy="88" rx="30" ry="34" fill="#6B4329"/><circle cx="74" cy="66" r="12" fill="#141414"/><circle cx="86" cy="52" r="12" fill="#141414"/><circle cx="100" cy="47" r="12" fill="#141414"/><circle cx="114" cy="52" r="12" fill="#141414"/><circle cx="126" cy="66" r="12" fill="#141414"/><circle cx="70" cy="82" r="12" fill="#141414"/><circle cx="130" cy="82" r="12" fill="#141414"/></svg></div><div class="co-txt"><h3 class="hd" style="font-size:26px">Dev</h3><p style="font-weight:700;font-size:15px;color:var(--accent-text)">Coach, First Wave</p><p style="font-size:15px;color:var(--muted)">Learned to surf at 25, so knows exactly what your first lesson feels like.</p></div></article></div>
+  <p style="font-size:14px;color:var(--muted);margin-top:16px">Illustrations stand in for team photos in this demo.</p>
+</div></section>
+<section class="sec-pg" style="padding-top:0"><div class="wrap story">
+  <div class="rv"><h2 class="hd" style="font-size:44px">How Swell started</h2></div>
+  <div class="rv" style="display:flex;flex-direction:column;gap:16px;color:var(--muted);font-size:18px">
+    <p>Tash started Swell with two boards and a borrowed van, teaching friends of friends on the quiet end of the beach. The rule from day one was simple: small groups, patient coaching, and nobody leaves without riding a wave.</p>
+    <p>We've grown to a crew of six, but we still meet at the same blue van every morning, and we still keep groups to six people or fewer per coach.</p>
+  </div>
+</div></section>
+<section class="sec-pg" style="padding-top:0"><div class="wrap">
+  <h2 class="hd rv" style="font-size:44px;margin-bottom:28px">Safety comes first</h2>
+  <div class="safe">
+    <div class="rv"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 7.9-8 9-4.6-1.1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg><div><b>Qualified coaches</b><p style="font-size:15px;color:var(--muted);margin-top:4px">Every coach holds a surf coaching accreditation, a first aid certificate and a surf rescue award.</p></div></div>
+    <div class="rv"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg><div><b>Small groups</b><p style="font-size:15px;color:var(--muted);margin-top:4px">Never more than six people per coach, and four for kids.</p></div></div>
+    <div class="rv"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l7-7"/></svg><div><b>Kind to the beach</b><p style="font-size:15px;color:var(--muted);margin-top:4px">Reef-safe sunscreen only, and a beach clean-up after the last lesson each Sunday.</p></div></div>
+  </div>
+</div></section>
+</main>
+</div>
+
+<div data-view="book" hidden>
+<main id="main-book" class="pg">
+<section class="ph"><div class="wrap ph-in"><h1 class="hd ph-h"><span class="sr-only">Book a lesson</span><span aria-hidden="true"><span class="ww"><span class="wl" style="--i:0">B</span><span class="wl" style="--i:1">o</span><span class="wl" style="--i:2">o</span><span class="wl" style="--i:3">k</span></span> <span class="ww"><span class="wl" style="--i:5">a</span></span> <span class="ww"><span class="wl" style="--i:7">l</span><span class="wl" style="--i:8">e</span><span class="wl" style="--i:9">s</span><span class="wl" style="--i:10">s</span><span class="wl" style="--i:11">o</span><span class="wl" style="--i:12">n</span></span></span></h1><p class="ph-sub">Four quick steps. You only pay once your spot is confirmed, and changing your day is free up to 24 hours before.</p></div><div class="ph-wave" aria-hidden="true"><svg viewBox="0 0 2880 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q120 18 240 40 T480 40 T720 40 T960 40 T1200 40 T1440 40 T1680 40 T1920 40 T2160 40 T2400 40 T2640 40 T2880 40 L2880 90 L0 90 Z" fill="#FFFFFF"/></svg></div></section>
+<section class="sec-pg"><div class="wrap">
+  <div class="bk">
+    <div class="bk-main">
+      <ol class="bk-steps" aria-label="Booking steps" style="padding:0;list-style:none" data-bk-steps></ol>
+      <div class="bk-bar" aria-hidden="true"><span data-bk-bar style="width:25%"></span></div>
+      <div data-bk-pane></div>
+      <div class="bk-nav" data-bk-nav></div>
+    </div>
+    <aside class="bk-side" aria-label="Your booking">
+      <h2 class="hd" style="font-size:26px">Your booking</h2>
+      <div data-bk-side style="display:contents"></div>
+      <p class="hint" style="display:flex;gap:10px;align-items:flex-start"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Meet at the blue van, north end car park, 15 minutes before.</span></p>
+      <p class="hint" style="display:flex;gap:10px;align-items:flex-start"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 0-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Questions? Call (02) 5550 3194.</span></p>
+    </aside>
+  </div>
+</div></section>
+</main>
+</div>
+
+<div data-view="done" hidden>
+<main id="main-done" class="pg">
+<section class="sec-pg" style="padding-top:90px"><div class="wrap">
+  <div class="done-card">
+    <span class="tick" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <h1 class="hd" style="font-size:52px" tabindex="-1" data-done-h>You're booked in</h1>
+    <p style="font-size:19px"><span data-done="lesson"></span>, <span data-done="when"></span>, for <span data-done="who"></span>.</p>
+    <p style="color:var(--muted)">Booking <span data-done="ref"></span>. Total <span data-done="total"></span>, paid on the day. We'll text you the conditions at 6:30 am that morning.</p>
+    <p class="hint">This is a demo, so no booking was made and no email was sent.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px"><button type="button" class="btn btn-p" data-go="report">Check the surf report</button><button type="button" class="btn btn-s" data-go="home">Back to home</button></div>
+  </div>
+</div></section>
+</main>
+</div>
+
+<footer class="ft"><div class="wrap">
+  <p class="fw" aria-hidden="true">swell</p>
+  <div class="ft-cols">
+    <div><h3>Where we meet</h3><p>The blue van, north end car park<br>Northern Beaches, Sydney</p></div>
+    <div><h3>When</h3><p>Lessons from 6:30 am<br>Seven days, all year</p></div>
+    <div><h3>Talk to us</h3><p>(02) 5550 3194<br>Texts are fine too</p></div>
+    <div><h3>Pages</h3><button type="button" class="nl" data-go="lessons">Lessons and prices</button><button type="button" class="nl" data-go="report">Surf report</button><button type="button" class="nl" data-go="coaches">Coaches</button><button type="button" class="nl" data-book="">Book a lesson</button></div>
+  </div>
+  <p class="ft-note">Demo site designed and built by CodeHaven. Swell Surf School is a made-up business, and its reviews, conditions and coaches are samples.</p>
+</div></footer>
+</div>
 </body>
 </html>
