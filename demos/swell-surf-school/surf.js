@@ -20,6 +20,7 @@
     if (motionBtn) {
       motionBtn.setAttribute('aria-pressed', motion ? 'true' : 'false');
       motionBtn.querySelector('.mt-txt').textContent = motion ? 'Motion on' : 'Motion off';
+      motionBtn.setAttribute('aria-label', motion ? 'Motion on' : 'Motion off');
     }
   }
   if (motionBtn) {
