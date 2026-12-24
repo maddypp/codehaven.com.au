@@ -17,6 +17,11 @@
   // We show our own error messages, written in plain English.
   form.noValidate = true;
 
+  // Links like contact.html?need=check tick the matching chip.
+  const need = new URLSearchParams(window.location.search).get('need');
+  const needChip = need && /^[a-z]+$/.test(need) ? document.getElementById('need-' + need) : null;
+  if (needChip && needChip.name === 'needs') needChip.checked = true;
+
   const errorText = {
     name: 'Enter your name.',
     business: 'Enter your business name.',
@@ -147,6 +152,7 @@
     const data = new FormData(form);
     const payload = Object.fromEntries(data);
     payload.needs = data.getAll('needs').join(', ') || 'Not given';
+    payload.heard_about = payload.heard_about || 'Not given';
 
     sending = true;
     setSending(true);
