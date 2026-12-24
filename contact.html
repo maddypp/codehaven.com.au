@@ -109,6 +109,8 @@
                   <label class="chip" for="need-store"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Online store</label>
                   <input class="chip-input" type="checkbox" id="need-bookings" name="needs" value="Online bookings">
                   <label class="chip" for="need-bookings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Online bookings</label>
+                  <input class="chip-input" type="checkbox" id="need-check" name="needs" value="Free website check">
+                  <label class="chip" for="need-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free website check</label>
                   <input class="chip-input" type="checkbox" id="need-unsure" name="needs" value="Not sure yet">
                   <label class="chip" for="need-unsure"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Not sure yet</label>
                 </div>
@@ -123,6 +125,19 @@
                 <label for="c-message">Tell us about your business</label>
                 <textarea id="c-message" name="message" rows="5" required aria-describedby="c-message-error" placeholder="What you do, where you are, and anything you'd like your website to do."></textarea>
                 <p class="field-error" id="c-message-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="c-heard">How did you hear about us? <span class="opt">(optional)</span></label>
+                <select id="c-heard" name="heard_about">
+                  <option value="">Choose one</option>
+                  <option>Met Mathieu in person</option>
+                  <option>Google search</option>
+                  <option>Instagram or Facebook</option>
+                  <option>A friend or another business</option>
+                  <option>Saw a website you built</option>
+                  <option>Somewhere else</option>
+                </select>
               </div>
 
               <fieldset class="group">
@@ -197,9 +212,10 @@
         <p>Custom websites for Sydney's local businesses.</p>
       </div>
       <address class="footer-col">
+        <span class="footer-reply">Replies within 2 business days</span>
         <a href="mailto:hello@codehaven.com.au">hello@codehaven.com.au</a>
         <a href="tel:+61401431306">0401 431 306</a>
-        <span>Weekdays after 4 pm and Saturdays</span>
+        <span>Calls weekdays after 4 pm and Saturdays</span>
       </address>
       <nav aria-label="Footer">
         <ul class="footer-col">
